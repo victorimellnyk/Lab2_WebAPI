@@ -3,12 +3,9 @@ using Lab2Api.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-Console.WriteLine(
-    "SQLite connection: " +
-    (builder.Configuration.GetConnectionString("DefaultConnection")
-        ?? "NOT FOUND"));
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite(
+    options.UseNpgsql(
         builder.Configuration.GetConnectionString(
             "DefaultConnection")));
 builder.Services.AddScoped<IEntityService, EntityService>();
@@ -23,6 +20,13 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+var db = scope.ServiceProvider
+.GetRequiredService<AppDbContext>();
+
+db.Database.EnsureCreated();
+}
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
