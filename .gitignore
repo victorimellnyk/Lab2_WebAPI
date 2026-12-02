@@ -489,3 +489,6 @@ $RECYCLE.BIN/
 *.db-wal
 **/appsettings.Development.json
 /Lab2Api/Migrations/
+.env
+.env.*
+!.env.example
