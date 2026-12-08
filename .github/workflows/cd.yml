@@ -54,14 +54,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Docker image
-
-        run: |
-
-          docker build --platform linux/amd64 \
-
-            -t "$IMAGE_NAME:latest" \
-
-            -t "$IMAGE_NAME:${{ github.event.workflow_run.head_sha }}" .
+        run: docker build --platform linux/amd64 -t " {{ github.event.workflow_run.head_sha }}" .
 
       - name: Push Docker image
 
