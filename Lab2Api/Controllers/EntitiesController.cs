@@ -80,6 +80,14 @@ catch (ArgumentException ex)
     });
 }
 }
+/// <summary>
+/// Видаляє існуючий запис за його ідентифікатором.
+/// </summary>
+/// <param name="id">Ідентифікатор запису, який необхідно видалити.</param>
+/// <returns>Результат видалення запису.</returns>
+/// <response code="204">Сутність успішно видалено.</response>
+/// <response code="400">Передано некоректний ідентифікатор запису.</response>
+/// <response code="404">Запис із указаним ідентифікатором не знайдено.</response>
 [HttpDelete("{id}")]
 [ProducesResponseType(204)]
 [ProducesResponseType(400)]
