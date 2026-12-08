@@ -84,8 +84,34 @@ catch (ArgumentException ex)
 [ProducesResponseType(204)]
 [ProducesResponseType(400)]
 [ProducesResponseType(404)]
-public Task<IActionResult> Delete(int id)
+public async Task<IActionResult> Delete([FromRoute] int id)
 {
-    throw new NotImplementedException();
+    if (id <= 0)
+    {
+        return BadRequest(new
+        {
+            message = "Id must be greater than 0"
+        });
+    }
+
+    try
+    {
+        await _service.DeleteAsync(id);
+        return NoContent();
+    }
+    catch (KeyNotFoundException)
+    {
+        return NotFound(new
+        {
+            message = $"Entity with ID {id} not found"
+        });
+    }
+    catch (ArgumentException ex)
+    {
+        return BadRequest(new
+        {
+            message = ex.Message
+        });
+    }
 }
 }
