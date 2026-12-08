@@ -1,36 +1,60 @@
-name: CI Pipeline
+﻿name: CI Pipeline
 
 on:
-push:
-branches:
-- main
-- 'feature/**'
-pull_request:
-branches:
-- main
-workflow_dispatch:
+
+  push:
+
+    branches:
+
+      - main
+
+      - 'feature/**'
+
+  pull_request:
+
+    branches:
+
+      - main
+
+  workflow_dispatch:
+
+permissions:
+
+  contents: read
 
 jobs:
-build-and-test:
-runs-on: ubuntu-latest
 
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+  build-and-test:
 
-  - name: Setup .NET 8
-    uses: actions/setup-dotnet@v4
-    with:
-      dotnet-version: '8.0.x'
+    runs-on: ubuntu-latest
 
-  - name: Restore dependencies
-    run: dotnet restore Lab2.sln
+    steps:
 
-  - name: Build solution
-    run: dotnet build Lab2.sln --configuration Release --no-restore
+      - name: Checkout repository
 
-  - name: Run tests
-    run: dotnet test Lab2.sln --configuration Release --no-build --verbosity normal
+        uses: actions/checkout@v4
 
-  - name: Build Docker image
-    run: docker build --platform linux/amd64 -t lab3-webapi:1.0 .
+      - name: Setup .NET 8
+
+        uses: actions/setup-dotnet@v4
+
+        with:
+
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+
+        run: dotnet restore Lab2.sln
+
+      - name: Build solution
+
+        run: dotnet build Lab2.sln --configuration Release --no-restore
+
+      - name: Run tests
+
+        run: dotnet test Lab2.sln --configuration Release --no-build --verbosity normal
+
+      - name: Build Docker image
+
+        run: docker build --platform linux/amd64 -t lab3-webapi:1.0 .
+
