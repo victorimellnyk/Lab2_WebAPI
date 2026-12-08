@@ -96,9 +96,7 @@ return Task.FromResult(result);
 public async Task<EntityResponseDto> UpdateAsync(
     int id, UpdateEntityDto dto)
 {
-    var entity = _context != null
-        ? await _context.Entities.FindAsync(id)
-        : _entities.FirstOrDefault(e => e.Id == id);
+    var entity = await FindEntityAsync(id);
 
 if (entity == null)
 {
@@ -146,9 +144,7 @@ public async Task DeleteAsync(int id)
             "Id must be greater than 0", nameof(id));
     }
 
-    var entity = _context != null
-        ? await _context.Entities.FindAsync(id)
-        : _entities.FirstOrDefault(e => e.Id == id);
+    var entity = await FindEntityAsync(id);
 
     if (entity == null)
     {
@@ -165,6 +161,12 @@ public async Task DeleteAsync(int id)
     {
         _entities.Remove(entity);
     }
+}
+private async Task<Entity?> FindEntityAsync(int id)
+{
+    return _context != null
+        ? await _context.Entities.FindAsync(id)
+        : _entities.FirstOrDefault(e => e.Id == id);
 }
 private static (int Page, int PageSize) NormalizePagination(
 int page, int pageSize)
