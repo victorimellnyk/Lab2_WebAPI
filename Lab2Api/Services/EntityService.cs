@@ -138,6 +138,10 @@ if (_context != null)
 
 return result;
 }
+public Task DeleteAsync(int id)
+{
+    throw new NotImplementedException();
+}
 private static (int Page, int PageSize) NormalizePagination(
 int page, int pageSize)
 {
