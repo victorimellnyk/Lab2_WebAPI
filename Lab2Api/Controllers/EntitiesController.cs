@@ -80,4 +80,46 @@ catch (ArgumentException ex)
     });
 }
 }
+/// <summary>
+/// Видаляє існуючий запис за його ідентифікатором.
+/// </summary>
+/// <param name="id">Ідентифікатор запису, який необхідно видалити.</param>
+/// <returns>Результат видалення запису.</returns>
+/// <response code="204">Сутність успішно видалено.</response>
+/// <response code="400">Передано некоректний ідентифікатор запису.</response>
+/// <response code="404">Запис із указаним ідентифікатором не знайдено.</response>
+[HttpDelete("{id}")]
+[ProducesResponseType(204)]
+[ProducesResponseType(400)]
+[ProducesResponseType(404)]
+public async Task<IActionResult> Delete([FromRoute] int id)
+{
+    if (id <= 0)
+    {
+        return BadRequest(new
+        {
+            message = "Id must be greater than 0"
+        });
+    }
+
+    try
+    {
+        await _service.DeleteAsync(id);
+        return NoContent();
+    }
+    catch (KeyNotFoundException)
+    {
+        return NotFound(new
+        {
+            message = $"Entity with ID {id} not found"
+        });
+    }
+    catch (ArgumentException ex)
+    {
+        return BadRequest(new
+        {
+            message = ex.Message
+        });
+    }
+}
 }
